@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241332"><title>温艺星的生日派对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 50% 0%,#68406f 0,#321d42 45%,#17101f 100%);display:flex;align-items:center;justify-content:center;padding:24px}.wrap{width:min(100%,520px);text-align:center;padding:34px 22px 30px;border:1px solid #ffffff30;border-radius:28px;background:#ffffff0d;box-shadow:0 24px 80px #0006;backdrop-filter:blur(10px)}.cake{font-size:64px}.eyebrow{letter-spacing:5px;color:#f4ce8a;font-size:12px;margin:12px 0}.title{font-size:clamp(30px,8vw,46px);font-weight:800;margin:10px 0;color:#ffe5ad}.date{font-size:18px;color:#f6d9c0;margin:12px 0 28px}.sub{color:#e8d8ed;line-height:1.8;margin:0 auto 28px;max-width:330px}.actions{display:grid;gap:14px;margin:0 auto;max-width:330px}.btn{border:0;border-radius:16px;padding:17px 20px;font-size:18px;font-weight:750;cursor:pointer;box-shadow:0 8px 22px #0003}.offline{background:linear-gradient(135deg,#f5d48c,#d99b4a);color:#38220d}.online{background:linear-gradient(135deg,#d9a8ff,#9561c5);color:#241332}.hint{font-size:12px;color:#cdbbd5;margin-top:22px}.music{margin-top:18px;background:#ffffff16;border:1px solid #ffffff35;color:#fff;border-radius:999px;padding:10px 16px;font-size:13px}.modal{position:fixed;inset:0;background:#100a17c9;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.show{display:flex}.dialog{width:min(100%,390px);background:#fff;color:#2d2035;border-radius:24px;padding:25px 22px;box-shadow:0 20px 70px #0008;text-align:center;position:relative}.close{position:absolute;right:14px;top:12px;border:0;background:#f1edf3;border-radius:50%;width:34px;height:34px;font-size:20px;color:#55445f}.dialog h2{margin:8px 0 12px;color:#5b3470}.place{font-size:25px;font-weight:800;color:#8b5a2c;margin:22px 0}.payamount{font-size:38px;font-weight:850;color:#2676db;margin:12px}.qrbox{margin:16px auto 10px;padding:12px;border:1px dashed #c8b9d0;border-radius:16px;width:220px;min-height:150px;display:flex;align-items:center;justify-content:center;background:#faf8fc}.qrbox img{width:100%;height:auto;display:block}.small{font-size:13px;color:#766b7d;line-height:1.7}.tip{font-size:12px;color:#9a8da0;margin-top:14px}footer{font-size:12px;color:#cbb9d4;margin-top:28px}
+</style></head>
+<body>
+<main class="wrap"><div class="cake">🎂</div><div class="eyebrow">YOU ARE INVITED</div>
+<h1 class="title">温艺星的生日派对</h1><div class="date">2027年1月3日 · 一起庆祝美好时刻</div>
+<p class="sub">新的一岁，愿快乐常在。<br>感谢你愿意把祝福与心意送给我！</p>
+<div class="actions"><button class="btn offline" onclick="openModal('offline')">🎉 线下祝福</button><button class="btn online" onclick="openModal('online')">💌 线上祝福</button></div>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ 播放生日快乐歌</button>
+<div class="hint">点击按钮，选择你的祝福方式</div><footer>温艺星 敬邀 · 期待与你相见 ❤️</footer></main>
+<div class="modal" id="offline" role="dialog" aria-modal="true" onclick="backdropClose(event)"><div class="dialog"><button class="close" onclick="closeModal('offline')">×</button><div style="font-size:42px">🎉</div><h2>诚邀你来参加！</h2><div class="place">请来新中原一楼888</div><p class="small">期待与你相聚，共度美好生日时光！</p></div></div>
+<div class="modal" id="online" role="dialog" aria-modal="true" onclick="backdropClose(event)"><div class="dialog"><button class="close" onclick="closeModal('online')">×</button><div style="font-size:42px">💌</div><h2>送上一份生日祝福</h2><div class="payamount">¥50.00</div><p class="small">一份心意，一份祝福。请使用支付宝扫码支付。</p><div class="qrbox"><span class="small">支付宝收款码待添加<br>请稍后补充清晰的收款码图片</span></div><p class="tip">支付前请核对收款方信息。此页面不会自动验证支付结果。</p></div></div>
+<script>
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function backdropClose(e){if(e.target===e.currentTarget)e.currentTarget.classList.remove('show')}
+let ctx=null,playing=false,timer=null,oscillators=[];
+function toggleMusic(){playing?stopMusic():startMusic()}
+function startMusic(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C){alert('当前浏览器不支持播放音乐');return}ctx=ctx||new C();ctx.resume();playing=true;document.getElementById('musicBtn').textContent='♫ 暂停生日快乐歌';playTune()}catch(e){alert('音乐暂时无法播放，请重试')}}
+function stopMusic(){playing=false;if(timer)clearTimeout(timer);oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];document.getElementById('musicBtn').textContent='♫ 播放生日快乐歌'}
+function playTune(){if(!playing||!ctx)return;const tune=[[392,.32],[392,.32],[440,.64],[392,.64],[523,.64],[494,1],[392,.32],[392,.32],[440,.64],[392,.64],[587,.64],[523,1],[392,.32],[392,.32],[784,.64],[659,.64],[523,.64],[494,.64],[440,1],[698,.32],[698,.32],[659,.64],[523,.64],[587,.64],[523,1.1]];let t=ctx.currentTime+.08;tune.forEach(([f,d])=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setTargetAtTime(.12,t+.025,.015);g.gain.setTargetAtTime(.0001,t+d*.82,.06);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d);oscillators.push(o);t+=d+.04});timer=setTimeout(()=>{oscillators=[];playTune()},(t-ctx.currentTime)*1000+300)}
+</script></body></html>
